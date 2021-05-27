@@ -6,6 +6,9 @@ Los juegos que iba a incluir el programa eran el pong, el ahorcado, el snake, el
 El programa es muy sencillo de usar, al principio te muestra un menú como el que vemos a continuación:
 ![](https://github.com/aigora/twIE_2021-code_arcade/blob/master/imagenes/menu.png)
 
+Al pulsar el número del juego al que deseas jugar, el programa te pregunta si quieres jugar, leer la instrucciones o salir al menú principal. Antes de comenzar un juego **se recomienda leer las instrucciones** para saber cómo se juega. A continuación se muestra un ejemplo de lo que te pide el programa al seleccionar un juego:
+![](https://github.com/aigora/twIE_2021-code_arcade/blob/master/imagenes/menu1.png)
+
 
 
 ***Funciones principales***
