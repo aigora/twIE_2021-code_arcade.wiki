@@ -25,7 +25,7 @@ void borde(char pantalla[V][H])
 }
 ```
 Esta función rellena una matriz que dibuja los bordes del juego.
-
+```
 void raquetaj(char pantalla[V][H], int inicioj, int finj)
 {
 	int i, j;
@@ -54,8 +54,9 @@ void pelota(char pantalla[V][H], int X, int Y)
 {
 	pantalla[Y][X]='O';
 }
+```
 Estas tres funciones son idénticas y lo que hace es rellenar la matriz con la raqueta del jugador, la raqueta de la ia y la pelota.
-
+```
 void gameloopP(char pantalla[V][H], int X, int Y, int inicioj, int finj, int inicioia, int finia, int moverX, int moverY, int moveria)
 {
 	int gol;
@@ -67,8 +68,9 @@ void gameloopP(char pantalla[V][H], int X, int Y, int inicioj, int finj, int ini
 		actualizarP(pantalla,X,Y,inicioj,finj,inicioia,finia);//actualiza la pantalla
 	}while (gol==0);
 }
+```
 Esta función es una de las más importantes ya que es un bucle que va a ir dibujando, cambiando los datos y actualizandolos.
-
+```
 void inputP(char pantalla[V][H], int *X, int *Y, int *inicioj, int *finj, int *inicioia, int *finia, int *moverX, int *moverY, int *moveria,int*gol)
 {
 	int i;
@@ -135,8 +137,9 @@ void inputP(char pantalla[V][H], int *X, int *Y, int *inicioj, int *finj, int *i
 		}
 	}
 }
+```
 Esta función se encarga de comprobar y y cambiar las direcciones de todo. En todo momento comprueba si la pelota choca con los bordes o con las raquetas y cambia la dirección de la pelota según con que hayan chocado.
-
+```
 void actualizarP(char pantalla[V][H], int X, int Y, int inicioj, int finj, int inicioia, int finia)
 {
 	borde(pantalla);
@@ -144,6 +147,7 @@ void actualizarP(char pantalla[V][H], int X, int Y, int inicioj, int finj, int i
 	raquetaia(pantalla, inicioia,finia);
 	pelota(pantalla, X, Y);
 }
+```
 Esta función actualiza la matriz borrandola para escribir de nuevo en ella
 
 Las funciones utilizadas para el snake son similares a estas, ya que están basadas en las funciones del pong.
