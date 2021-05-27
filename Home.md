@@ -5,7 +5,7 @@ Los juegos que iba a incluir el programa eran el pong, el ahorcado, el snake, el
 
 
 ***Funciones principales***
-
+```
 void borde(char pantalla[V][H])
 {
 	int i, j;
@@ -23,6 +23,7 @@ void borde(char pantalla[V][H])
 		}
 	}
 }
+```
 Esta función rellena una matriz que dibuja los bordes del juego.
 
 void raquetaj(char pantalla[V][H], int inicioj, int finj)
