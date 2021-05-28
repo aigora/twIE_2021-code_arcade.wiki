@@ -384,6 +384,12 @@ Esta función es lo que hace que, cuando juegas contra el programa, este sepa do
 **Ficheros**
 Los ficheros que hemos usado han sido muy básicos y son todos de tipo .txt y cada uno contiene las instrucciones de cada juego.
 
+**Estructuras**
+Hemos usado tres estructuras, una llamada snake, otra comida y otra instr.
+La estructura de snake contiene las posiciones del cuerpo, los movimientos del cuerpo y la imágen que queremos darle.
+La estructura comida contiene las posiciones en la que sale la comida.
+La estructura instr contiene una cadena de caracteres para luego crear un vector de estructuras, leer y mostrar los datos de los ficheros.
+
 **Resultados**
 Los resultados han sido los esperados salvo en algunas excepciones. Hemos cambiado y eliminado algún juego de los que estaban propuestos inicialmente. 
 En cuanto al snake, nos ha costado mucho desarrollarlo y no hemos conseguido que funcione al 100%. Hemos dedicado mucho tiempo a estudiar el código e intentar resolver el problema pero no hemos sido capaces de encontrar el error, no sabemos si se debe a un problema de código o si se puede deber a algún bug del programa. También hay algún error en los bucles _do-while_ dentro de cada opción porque al pulsar para ver las instrucciones, el programa sale solo y no debería ser así, ya que en otra versión anterior al añadir los ficheros, si funcionaba y se volvía a repetir.
