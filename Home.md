@@ -12,6 +12,8 @@ Al pulsar el número del juego al que deseas jugar, el programa te pregunta si q
 
 
 ***Funciones principales***
+
+1. Pong:
 ```
 void borde(char pantalla[V][H])
 {
@@ -158,3 +160,223 @@ void actualizarP(char pantalla[V][H], int X, int Y, int inicioj, int finj, int i
 Esta función actualiza la matriz borrandola para escribir de nuevo en ella
 
 Las funciones utilizadas para el snake son similares a estas, ya que están basadas en las funciones del pong.
+
+2. Tres en raya:
+
+```
+void print(char tablero[3][3])
+{
+    printf("\n");
+    int y;
+    int x;
+    printf("| ");
+    for (x = 0; x < 3; x++)
+    {
+        printf("|%d", x + 1);
+    }
+    printf("|\n");
+    for (y = 0; y < 3; y++)
+    {
+        printf("|%d", y + 1);
+        for (x = 0; x < 3; x++)
+        {
+            printf("|%c", tablero[y][x]);
+        }
+        printf("|\n");
+    }
+}
+```
+Esta función imprime en pantalla el tablero para el tres en raya, indicando las posiciones en coordenadas de x e y indicadas del 1 al 3.
+
+```
+void jugar(int y, int x, char pieza, char tablero[3][3])
+{
+    if (y < 0 || y >= 3)
+    {
+        printf("Casilla erronea, pierdes tu turno.");
+        return;
+    }
+
+    if (x < 0 || x >= 3)
+    {
+        printf("Casilla erronea, pierdes tu turno");
+        return;
+    }
+    if (!empty(y, x, tablero))
+    {
+        printf("Casilla ocupada, pierdes tu turno.");
+        return;
+    }
+    tablero[y][x] = pieza;
+}
+```
+Esta función recoge las coordenadas x e y introducidas por el usuario y pone la ficha en el tablero, si la casilla no es valida o ya esta
+ocupada pasara al siguiente jugador sin dejarte oportunidad de elegir otra casilla por lo que hay que estar atento a los valores introducidos.
+
+```
+int verificarVictoria(char jugador, char tablero[3][3])
+{
+    int y;
+    for (y = 0; y < 3; y++)
+    {
+        int x;
+        for (x = 0; x < 3; x++)
+        {
+            if (
+                up(x, y, jugador, tablero) >= verificar_ganador ||
+                right(x, y, jugador, tablero) >= verificar_ganador ||
+                upRight(x, y, jugador, tablero) >= verificar_ganador ||
+                downRight(x, y, jugador, tablero) >= verificar_ganador)
+            {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+```
+Esta función verifica si existen tres fichas sobre el tablero que sean del mismo tipo y si están alienadas en cualquiera de las direcciones correspondientes devuelve un ganador. Para hacer esto llamamos a las 4 funciones de conteo.
+```
+int tie(char origMesa[3][3])
+{
+    int y;
+    for (y = 0; y < 3; y++)
+    {
+        int x;
+        for (x = 0; x < 3; x++)
+        {
+            if (origMesa[y][x] == ' ')
+            {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
+```
+Esta función analiza si se han llenado todos los huecos del tablero y todavía no hay tres fichas alineadas (función previa) devuelve que el 
+juego ha acabado en empate.
+```
+int contar(char jugador, char coipaMesa[3][3])
+{
+    int cont_tot = 0;
+    int x, y;
+    for (y = 0; y < 3; y++)
+    {
+        for (x = 0; x < 3; x++)
+        {
+            int cont_temp;
+            cont_temp = up(x, y, jugador, coipaMesa);
+            if (cont_temp > cont_tot)
+            {
+                cont_tot = cont_temp;
+            }
+            cont_temp = upRight(x, y, jugador, coipaMesa);
+            if (cont_temp > cont_tot)
+            {
+                cont_tot = cont_temp;
+            }
+
+            cont_temp = right(x, y, jugador, coipaMesa);
+            if (cont_temp > cont_tot)
+            {
+                cont_tot = cont_temp;
+            }
+
+            cont_temp = downRight(x, y, jugador, coipaMesa);
+            if (cont_temp > cont_tot)
+            {
+                cont_tot = cont_temp;
+            }
+        }
+    }
+    return cont_tot;
+}
+```
+Esta función cuenta y dice la mayor puntuación sin saber que casilla específicamente sera la mejor opción. Se complementa con la siguiente funcion.
+```
+void puntos_coordenadas(char jugador, char origMesa[3][3], int *yFin, int *xFin, int *conteo)
+{
+
+    char coipaMesa[3][3];
+    int y, x;
+    int cont_tot = 0,
+        xcont_tot = -1,
+        ycont_tot = -1;
+    for (y = 0; y < 3; y++)
+    {
+        for (x = 0; x < 3; x++)
+        {
+            duplicarMatriz(origMesa, coipaMesa);
+            if (!empty(y, x, coipaMesa))
+            {
+                continue;
+            }
+            // Colocamos y contamos el puntaje
+            jugar(y, x, jugador, coipaMesa);
+            int cont_temp = contar(jugador, coipaMesa);
+            if (cont_temp > cont_tot)
+            {
+                cont_tot = cont_temp;
+                ycont_tot = y;
+                xcont_tot = x;
+            }
+        }
+    }
+    *conteo = cont_tot;
+    *xFin = xcont_tot;
+    *yFin = ycont_tot;
+}
+```
+Esta función sí dice en qué coordenadas específicas obtendrá el mejor resultado el jugador si pone su pieza ahí.
+```
+void IA_coordenadas(char jugador, char tablero[3][3], int *yFin, int *xFin)
+{
+  
+    int y, x, cont_Jug, cont_riv;
+    char oponente = rival(jugador);
+    ganar_coordenadas(jugador, tablero, &y, &x);
+    if (y != -1 && x != -1)
+    {
+        imprimir_texto("Voy a ganar", jugador);
+        *yFin = y;
+        *xFin = x;
+        return;
+    }
+    ganar_coordenadas(oponente, tablero, &y, &x);
+    if (y != -1 && x != -1)
+    {
+        imprimir_texto("Impido que gane mi rival", jugador);
+        *yFin = y;
+        *xFin = x;
+        return;
+    }
+    puntos_coordenadas(jugador, tablero, &y, &x, &cont_Jug);
+    puntos_coordenadas(oponente, tablero, &y, &x, &cont_riv);
+    if (cont_riv > cont_Jug)
+    {
+        imprimir_texto("Busco mi victoria", jugador);
+        *yFin = y;
+        *xFin = x;
+        return;
+    }
+    else
+    {
+        imprimir_texto("Busco mi victoria", jugador);
+        *yFin = y;
+        *xFin = x;
+        return;
+    }
+ if (empty(0, 0, tablero))
+     {
+         imprimir_texto("Me pongo arriba a la izquierda", jugador);
+         *yFin = 0;
+         *xFin = 0;
+         return;
+     }
+     // 5
+     imprimir_texto("Coordenadas al azar", jugador);
+     random_coordenadas(jugador, tablero, yFin, xFin);
+}
+```
+Esta función es lo que hace que, cuando juegas contra el programa, este sepa donde poner la ficha con el objetivo de ganar, o por lo menos de evitar que gane su oponente en lugar de que coloque fichas al azar sin ninguna estrategia, aunque esto ultimo lo hará si no tiene posibilidades de ganar o de evitar que gane su oponente.
