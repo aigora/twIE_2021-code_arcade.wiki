@@ -386,4 +386,4 @@ Los ficheros que hemos usado han sido muy básicos y son todos de tipo .txt y ca
 
 **Resultados**
 Los resultados han sido los esperados salvo en algunas excepciones. Hemos cambiado y eliminado algún juego de los que estaban propuestos inicialmente. 
-En cuanto al snake, nos ha costado mucho desarrollarlo y no hemos conseguido que funcione al 100%. Hemos dedicado mucho tiempo a estudiar el código e intentar resolver el problema pero no hemos sido capaces de encontrar el error, no sabemos si se debe a un problema de código o si se puede deber a algún bug del programa.
+En cuanto al snake, nos ha costado mucho desarrollarlo y no hemos conseguido que funcione al 100%. Hemos dedicado mucho tiempo a estudiar el código e intentar resolver el problema pero no hemos sido capaces de encontrar el error, no sabemos si se debe a un problema de código o si se puede deber a algún bug del programa. También hay algún error en los bucles _do-while_ dentro de cada opción porque al pulsar para ver las instrucciones, el programa sale solo y no debería ser así, ya que en otra versión anterior al añadir los ficheros, si funcionaba y se volvía a repetir.
